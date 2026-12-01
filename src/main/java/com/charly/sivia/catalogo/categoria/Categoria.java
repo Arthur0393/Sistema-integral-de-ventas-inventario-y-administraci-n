@@ -10,7 +10,6 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "categorias")
 @Getter
-@Setter
 @NoArgsConstructor
 public class Categoria {
 
@@ -19,15 +18,18 @@ public class Categoria {
     @Column(name = "id_categoria")
     private Long id;
 
+    @Setter
     @Column(name = "nombre", nullable = false, length = 50)
     private String nombre;
 
+    @Setter
     @Column(name = "descripcion", nullable = false, length = 100)
     private String descripcion;
 
+    @Setter
     @Enumerated(EnumType.STRING)
     @Column(name = "estado_categoria", nullable = false, length = 50)
-    private EstadoCategoria estado;
+    private EstadoCategoria estado = EstadoCategoria.ACTIVO;
 
     @Column(name = "fecha_registro", nullable = false)
     private LocalDateTime fechaRegistro;

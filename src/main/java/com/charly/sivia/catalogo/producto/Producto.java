@@ -1,16 +1,17 @@
-package com.charly.sivia.catalogo.categoria;
+package com.charly.sivia.catalogo.producto;
 
+import com.charly.sivia.catalogo.categoria.Categoria;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.Date;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "productos")
 @Getter
-@Setter
 @NoArgsConstructor
 public class Producto {
 
@@ -19,40 +20,61 @@ public class Producto {
     @Column(name = "id_producto")
     private Long id;
 
-    @Column(name = "id_categoria", nullable = false)
-    private Long idCategoria;
+    @Setter
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_categoria", nullable = false)
+    private Categoria categoria;
 
+    @Version
     @Column(name = "version", nullable = false)
     private Long version;
 
-    @Column(name = "sku_Producto", nullable = false, length = 50)
+    @Setter
+    @Column(name = "sku_producto", nullable = false, length = 50, unique = true)
     private String sku;
 
+    @Setter
     @Column(name = "nombre", nullable = false, length = 100)
     private String nombre;
 
+    @Setter
     @Column(name = "descripcion", nullable = false, length = 150)
     private String descripcion;
 
-    @Column(name = "precio_Compra", nullable = false)
-    private double precioCompra;
+    @Setter
+    @Column(name = "precio_compra", nullable = false, precision = 12, scale = 2)
+    private BigDecimal precioCompra;
 
-    @Column(name = "precio_Venta", nullable = false)
-    private double precioVenta;
+    @Setter
+    @Column(name = "precio_venta", nullable = false, precision = 12, scale = 2)
+    private BigDecimal precioVenta;
 
     @Column(name = "stock", nullable = false)
     private int stock;
 
+    @Setter
     @Column(name = "stock_minimo", nullable = false)
     private int stockMinimo;
 
-    @Column(name = "estado_producto", nullable = false)
-    private EstadoProducto estadoProducto;
+    @Setter
+    @Enumerated(EnumType.STRING)
+    @Column(name = "estado_producto", nullable = false, length = 50)
+    private EstadoProducto estado = EstadoProducto.ACTIVO;
 
     @Column(name = "fecha_registro", nullable = false)
-    private Date fechaRegistro;
+    private LocalDateTime fechaRegistro;
 
     @Column(name = "fecha_actualizacion", nullable = false)
-    private Date fechaActualizacion;
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    void alCrear() {
+        this.fechaRegistro = this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    void alActualizar() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
 }
 

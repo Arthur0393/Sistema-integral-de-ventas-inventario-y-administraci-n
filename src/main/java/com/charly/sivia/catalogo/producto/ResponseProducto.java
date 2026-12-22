@@ -45,20 +45,20 @@ public record ResponseProducto(
         @Schema(description = "Nombre de la categoria", example = "Papeleria")
         String nombreCategoria
 ) {
-        public static ResponseProducto fromEntity (Producto producto){
-                return new ResponseProducto(
-                        producto.getId(),
-                        producto.getSku(),
-                        producto.getNombre(),
-                        producto.getDescripcion(),
-                        producto.getPrecioCompra(),
-                        producto.getPrecioVenta(),
-                        producto.getStock(),
-                        producto.getStockMinimo(),
-                        producto.getEstado(),
-                        producto.getFechaRegistro(),
-                        producto.getCategoria().getId(),
-                        producto.getCategoria().getNombre()
-                );
-        }
+    public static ResponseProducto fromEntity (Producto producto){
+        return new ResponseProducto(
+                producto.getId(),
+                producto.getSku(),
+                producto.getNombre(),
+                producto.getDescripcion(),
+                producto.getPrecioCompra(),
+                producto.getPrecioVenta(),
+                producto.getStock(),
+                producto.getStockMinimo(),
+                producto.getEstado(),
+                producto.getFechaRegistro(),
+                producto.getCategoria().getId(),
+                producto.getCategoria().getNombre()
+        );
+    }
 }

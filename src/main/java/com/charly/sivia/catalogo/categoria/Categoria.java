@@ -18,6 +18,10 @@ public class Categoria {
     @Column(name = "id_categoria")
     private Long id;
 
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
     @Setter
     @Column(name = "nombre", nullable = false, length = 50)
     private String nombre;
